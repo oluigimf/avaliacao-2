@@ -1,0 +1,14 @@
+AVALIAÇÃO PRÁTICA 2 - AMBIENTES DE APLICAÇÃO
+
+1. Leia enunciado.pdf ou enunciado.html antes de alterar o código.
+2. Abra starter-kit/index.html no navegador. Não é necessário instalar nada.
+3. Consulte referencias/ para conferir o resultado esperado.
+4. Preserve os arquivos locais e faça os commits durante o trabalho, se desejar o bônus.
+5. Entregue o link do repositório pelo canal usado pela turma.
+
+Este pacote contém quatro defeitos intencionais e tarefas A COMPLETAR.
+O formulário deve usar somente validação HTML.
+
+Abra dicas-github.html para o roteiro de Git/GitHub no VS Code.
+
+Entrega: repositório no GitHub chamado avaliacao-2-nome-sobrenome (sem cedilha e sem acento), com visibilidade pública.

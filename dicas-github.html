@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Git e GitHub no VS Code | Apoio à avaliação</title>
+    <style>
+      :root { color-scheme: light; --azul: #155bc5; --texto: #172840; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #f3f6fb; color: var(--texto); font: 17px/1.65 Arial, sans-serif; }
+      main { width: min(960px, calc(100% - 36px)); margin: 36px auto; }
+      header, section { padding: 28px; margin-bottom: 22px; background: #fff; border: 1px solid #d9e2ee; border-radius: 14px; }
+      h1 { margin: 8px 0 16px; font-size: clamp(28px, 5vw, 42px); line-height: 1.15; }
+      h2 { margin: 0 0 14px; font-size: 25px; line-height: 1.25; }
+      h3 { margin: 22px 0 10px; font-size: 19px; }
+      p { margin: 0 0 14px; }
+      .kicker { color: var(--azul); font-size: 13px; font-weight: 700; letter-spacing: 1px; }
+      a { color: var(--azul); text-underline-offset: 3px; }
+      nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+      li { margin-bottom: 10px; }
+      pre { position: relative; overflow-x: auto; background: #15263d; color: #f2f6ff; padding: 18px; border-radius: 9px; font: 15px/1.7 Consolas, monospace; white-space: pre; }
+      code { font-family: Consolas, monospace; }
+      p code, li code, td code { padding: 2px 5px; background: #edf2f8; border-radius: 4px; overflow-wrap: anywhere; }
+      .comando { margin: 14px 0 20px; }
+      .comando pre { margin-bottom: 7px; }
+      button { background: var(--azul); color: #fff; border: 0; border-radius: 7px; padding: 8px 13px; font: inherit; cursor: pointer; }
+      button:focus-visible, a:focus-visible { outline: 3px solid #e6a526; outline-offset: 3px; }
+      .lembrete { font-weight: 700; }
+      .muted { color: #52647b; font-size: 15px; }
+      table { width: 100%; border-collapse: collapse; font-size: 15px; }
+      th, td { padding: 12px; text-align: left; border: 1px solid #d9e2ee; vertical-align: top; }
+      th { background: #edf2f8; }
+      .tabela { overflow-x: auto; }
+      #status-copia { min-height: 25px; font-size: 14px; }
+      footer { padding: 10px 4px 30px; color: #52647b; font-size: 14px; }
+      @media (max-width: 520px) { header, section { padding: 20px; } pre { font-size: 13px; } }
+      @media print {
+        body { background: #fff; font-size: 10.5pt; line-height: 1.4; }
+        main { width: auto; margin: 0; }
+        header, section { padding: 0; border: 0; margin-bottom: 18px; }
+        h1 { font-size: 23pt; } h2 { font-size: 16pt; break-after: avoid; } h3 { break-after: avoid; }
+        nav, button, #status-copia, .voltar { display: none; }
+        pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 9pt; background: #f0f3f6; color: #111; border: 1px solid #cbd5e1; padding: 10px; }
+        .comando, tr { break-inside: avoid; }
+        a { color: #111; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="kicker">APOIO À AVALIAÇÃO PRÁTICA 2</p>
+        <h1>Git e GitHub no VS Code</h1>
+        <p>Um roteiro para registrar seu trabalho na pasta correta, publicar no GitHub e realizar o fluxo do bônus. Os exemplos de terminal usam <strong>PowerShell no Windows</strong>.</p>
+        <p class="lembrete">Antes de copiar qualquer comando, substitua os dados de exemplo e confira em qual pasta o terminal está.</p>
+        <p class="muted">Nome e e-mail são configurações locais do Git neste projeto. Eles identificam os commits; não fazem login no GitHub e não são variáveis de ambiente nem senhas.</p>
+        <nav aria-label="Etapas do roteiro">
+          <a href="#pasta">1. Pasta e terminal</a>
+          <a href="#inicio">2. Início local</a>
+          <a href="#github">3. Repositório remoto</a>
+          <a href="#etapas">4. Commits da prova</a>
+          <a href="#pr">5. Push e PR</a>
+          <a href="#duvidas">Dúvidas comuns</a>
+        </nav>
+        <p id="status-copia" role="status" aria-live="polite"></p>
+      </header>
+
+      <section id="pasta">
+        <h2>1. Abra a pasta certa</h2>
+        <ol>
+          <li>Extraia o ZIP antes de editar. No VS Code, use <strong>Arquivo &gt; Abrir Pasta</strong> e selecione a pasta <strong>starter-kit</strong>, que contém <code>index.html</code>, <code>css</code>, <code>js</code> e <code>img</code>.</li>
+          <li>Abra <strong>Terminal &gt; Novo Terminal</strong>. Confira se está usando PowerShell e compare o caminho exibido no terminal com a pasta aberta no VS Code.</li>
+        </ol>
+        <p>No Explorador do VS Code, confira a pasta do seu projeto e o arquivo <code>index.html</code>. O caminho do terminal deve apontar para essa mesma pasta. Não inicie o Git na pasta Downloads, no diretório de outro estudante ou na pasta externa que contém todo o material da prova.</p>
+        <p>Se necessário, troque a pasta. Este caminho é apenas um exemplo: use o caminho real do seu computador e mantenha as aspas quando houver espaços.</p>
+        <div class="comando"><pre><code>cd "C:\Users\SeuNome\Documents\prova-2\starter-kit"</code></pre><button type="button" data-copy>Copiar exemplo</button></div>
+        <p>Para conferir se o Git está disponível no terminal:</p>
+        <div class="comando"><pre><code>git --version</code></pre><button type="button" data-copy>Copiar comando</button></div>
+        <p class="lembrete">O terminal pode continuar na pasta anterior mesmo depois de você selecionar outro arquivo no editor. Clique no Explorador não é comando para mudar de pasta: sempre confira a localização.</p>
+      </section>
+
+      <section id="inicio">
+        <h2>2. Inicie o Git e configure sua identidade local</h2>
+        <p><strong>Se você recebeu o projeto por ZIP e ele ainda não tem Git:</strong> execute o comando abaixo na pasta conferida. Se você clonou um repositório ou já tem um Git correto nessa pasta, pule apenas o <code>git init</code>.</p>
+        <div class="comando"><pre><code>git init</code></pre><button type="button" data-copy>Copiar comando</button></div>
+        <p>Agora configure seu próprio nome e o e-mail associado à sua conta do GitHub. Não copie os dados de outro usuário. A opção <code>--local</code> aplica a configuração somente a este repositório.</p>
+        <div class="comando"><pre><code>git config --local user.name "Seu Nome Completo"
+git config --local user.email "seu-email@example.com"
+git status</code></pre><button type="button" data-copy>Copiar e substituir os dados</button></div>
+        <p>Se você usa um endereço <code>noreply</code> do GitHub, copie o endereço exato exibido nas configurações de e-mail da sua conta. A configuração local deve ser feita depois de iniciar ou clonar o repositório.</p>
+        <h3>Guarde o ponto de partida</h3>
+        <p><strong>Somente no repositório novo:</strong> registre o kit antes de corrigir o código. O ponto em <code>git add .</code> representa a pasta atual e suas subpastas; por isso, confira o terminal e os arquivos antes de continuar.</p>
+        <div class="comando"><pre><code>git status
+git add .
+git commit -m "Registra código inicial da avaliação"
+git branch -M main</code></pre><button type="button" data-copy>Copiar comandos</button></div>
+        <p>Esse commit inicial <strong>não substitui</strong> os quatro commits de implementação do bônus. Se o professor já forneceu um repositório com histórico, preserve o histórico existente e não repita essa etapa nem renomeie suas branches sem conferir.</p>
+      </section>
+
+      <section id="github">
+        <h2>3. Conecte ao repositório do GitHub</h2>
+        <p><strong>Para um projeto local novo:</strong> entre na sua conta do GitHub e crie um repositório vazio. Use o padrão <strong>avaliacao-2-nome-sobrenome</strong>, substituindo <strong>nome-sobrenome</strong> pelo seu nome e sobrenome, sem cedilha e sem acento (exemplo: <strong>avaliacao-2-joao-silva</strong>), e selecione <strong>Public (público)</strong>. Não adicione README, licença ou .gitignore nessa criação, pois o projeto já começará pelo histórico local.</p>
+        <p>Copie a URL HTTPS do seu repositório. Substitua <code>SEU-USUARIO</code> pelo seu usuário no GitHub e <code>nome-sobrenome</code> pelo seu nome e sobrenome, sem acentos nem cedilha. Exemplo de nome: <code>avaliacao-2-joao-silva</code>.</p>
+        <div class="comando"><pre><code>git remote -v
+git remote add origin https://github.com/SEU-USUARIO/avaliacao-2-nome-sobrenome.git
+git push -u origin main</code></pre><button type="button" data-copy>Copiar e substituir a URL</button></div>
+        <p>Use <code>remote add</code> somente se ainda não existir um <code>origin</code>. Se você clonou o repositório, o remoto normalmente já está configurado: confira com <code>git remote -v</code> e pule a adição.</p>
+        <p>No primeiro push, o Git pode pedir autenticação pelo navegador ou pelo gerenciador de credenciais. Use sua conta. Configurar <code>user.name</code> e <code>user.email</code> não autentica o acesso. Não coloque senha ou token nos arquivos do projeto ou na URL.</p>
+        <p>Atualize a página do repositório e confira se os arquivos iniciais aparecem na <code>main</code>. Se o repositório remoto já contém outro histórico, não force o envio: confira com o professor se deve clonar o repositório existente.</p>
+      </section>
+
+      <section id="etapas">
+        <h2>4. Trabalhe em uma branch e registre as etapas</h2>
+        <p>A partir da <code>main</code> correta, crie e selecione sua branch de trabalho pelo VS Code, conforme o procedimento trabalhado em aula. Nos exemplos de envio, usaremos o nome <code>resolucao</code>. Esse nome é uma sugestão, não um critério de pontuação. Confira no VS Code se a branch de trabalho está selecionada antes de fazer as alterações.</p>
+        <p>Desenvolva uma etapa, salve os arquivos no VS Code e registre o commit correspondente. <strong>Não execute todos os commits de uma vez.</strong> Cada mensagem precisa ter as alterações reais da etapa. Se você editar várias partes antes de um <code>git add .</code>, todas essas mudanças podem entrar no mesmo commit.</p>
+        <h3>Após a correção de HTML e CSS</h3>
+        <div class="comando"><pre><code>git status
+git add .
+git commit -m "Corrige problemas de HTML e CSS"</code></pre><button type="button" data-copy>Copiar comandos da etapa</button></div>
+        <h3>Após a organização com Flexbox</h3>
+        <div class="comando"><pre><code>git status
+git add .
+git commit -m "Implementa organização com Flexbox"</code></pre><button type="button" data-copy>Copiar comandos da etapa</button></div>
+        <h3>Após a troca de modos com JavaScript</h3>
+        <div class="comando"><pre><code>git status
+git add .
+git commit -m "Corrige e completa troca de modos com JavaScript"</code></pre><button type="button" data-copy>Copiar comandos da etapa</button></div>
+        <h3>Após a implementação do formulário</h3>
+        <div class="comando"><pre><code>git status
+git add .
+git commit -m "Implementa formulário com validação HTML"</code></pre><button type="button" data-copy>Copiar comandos da etapa</button></div>
+        <p>As quatro mensagens devem ser iguais às instruções, inclusive acentos. A ordem das etapas pode mudar, e commits adicionais são permitidos. Não faça commits vazios para atingir a quantidade.</p>
+        <p class="muted">Salvar no VS Code não faz commit; fazer commit não envia ao GitHub.</p>
+      </section>
+
+      <section id="pr">
+        <h2>5. Envie a branch e integre o Pull Request</h2>
+        <p>Depois dos commits, confira a branch selecionada e o histórico pelo VS Code. Envie a branch de trabalho ao GitHub:</p>
+        <div class="comando"><pre><code>git status
+git push -u origin resolucao</code></pre><button type="button" data-copy>Copiar comandos</button></div>
+        <p>Troque <code>resolucao</code> se escolheu outro nome. Depois do primeiro envio com <code>-u</code>, novos commits nessa mesma branch podem ser enviados com <code>git push</code>.</p>
+        <ol>
+          <li>No GitHub, abra <strong>Compare &amp; pull request</strong> ou <strong>Pull requests &gt; New pull request</strong>.</li>
+          <li>Confira <strong>base: main</strong> e <strong>compare: resolucao</strong>. A branch de origem é a que contém suas correções.</li>
+          <li>Revise os commits e os arquivos alterados. Crie o PR com título e descrição claros.</li>
+          <li>Integre o PR à <code>main</code>. Prefira <strong>Create a merge commit</strong>, para manter os commits individuais no histórico. Confira o estado <strong>Merged</strong> e a versão final na <code>main</code>.</li>
+        </ol>
+        <p>Se a opção de merge estiver indisponível por uma regra do repositório, procure o professor. Criar o PR sem integrá-lo ainda não completa essa parcela do bônus. Se usar squash, os commits originais precisam continuar consultáveis no PR para conferência.</p>
+        <h3>Como o bônus será conferido</h3>
+        <ul>
+          <li><strong>0,50 ponto:</strong> branch de trabalho e PR integrado à main.</li>
+          <li><strong>0,50 ponto:</strong> os quatro commits com mensagens exatas e alterações correspondentes.</li>
+          <li>As parcelas são independentes. Nota final = menor valor entre 10,00 e nota técnica + bônus.</li>
+        </ul>
+        <p>Entregue o link do repositório pelo canal combinado com o professor. Um ZIP pode ser cópia de segurança, mas não comprova o histórico do bônus.</p>
+      </section>
+
+      <section id="duvidas">
+        <h2>Dúvidas comuns no terminal</h2>
+        <div class="tabela"><table>
+          <thead><tr><th>Mensagem ou situação</th><th>O que conferir</th></tr></thead>
+          <tbody>
+            <tr><td>git não é reconhecido</td><td>Confira se o Git está instalado. Depois da instalação, reabra o VS Code e o terminal. Avise o professor antes do início da prova.</td></tr>
+            <tr><td>not a git repository</td><td>Confira o caminho exibido no terminal e compare com a pasta aberta no VS Code. Entre na pasta correta; use <code>git init</code> apenas no projeto novo.</td></tr>
+            <tr><td>Please tell me who you are</td><td>Configure <code>user.name</code> e <code>user.email</code> com <code>--local</code>, dentro do repositório.</td></tr>
+            <tr><td>nothing to commit</td><td>Salve os arquivos, confira <code>git status</code> e veja se existem alterações. Não crie um commit vazio.</td></tr>
+            <tr><td>remote origin already exists</td><td>Não repita o add. Confira a URL com <code>git remote -v</code>. Se estiver errada, confirme o destino antes de alterá-la.</td></tr>
+            <tr><td>src refspec main does not match any</td><td>Confira se já existe um commit e qual é o nome da branch. O roteiro de repositório novo cria o commit inicial antes de enviar a main.</td></tr>
+            <tr><td>non-fast-forward ou rejected</td><td>O remoto pode ter outro histórico ou mudanças novas. Não use push forçado para contornar. Confira o repositório e peça orientação.</td></tr>
+            <tr><td>Authentication failed ou Repository not found</td><td>Confira a URL, a conta autenticada e a permissão de acesso. Nome/e-mail do commit não resolvem uma falha de autenticação.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section id="referencias">
+        <h2>Documentação oficial para consulta</h2>
+        <ul>
+          <li><a href="https://code.visualstudio.com/docs/terminal/basics">VS Code: terminal integrado</a></li>
+          <li><a href="https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup">Git: configuração de nome e e-mail</a></li>
+          <li><a href="https://git-scm.com/docs/git-init">git init</a>, <a href="https://git-scm.com/docs/git-add">git add</a>, <a href="https://git-scm.com/docs/git-commit">git commit</a> e <a href="https://git-scm.com/docs/git-push">git push</a></li>
+          <li><a href="https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github">GitHub: publicar um projeto local</a></li>
+          <li><a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request">GitHub: criar um Pull Request</a></li>
+        </ul>
+        <p class="voltar"><a href="enunciado.html">Voltar ao enunciado da avaliação</a> · <a href="#">Voltar ao início desta página</a></p>
+        <button type="button" id="imprimir">Imprimir ou salvar esta página em PDF</button>
+      </section>
+      <footer>Programação Front-end I · Avaliação prática 2 · Material de apoio · Versão 1.1 · 03/12/2026</footer>
+    </main>
+    <script>
+      const statusCopia = document.querySelector("#status-copia");
+      for (const botao of document.querySelectorAll("[data-copy]")) {
+        botao.addEventListener("click", async function () {
+          const texto = botao.parentElement.querySelector("code").textContent;
+          try {
+            await navigator.clipboard.writeText(texto);
+            botao.textContent = "Copiado";
+            statusCopia.textContent = "Comandos copiados. Confira a pasta e substitua os dados de exemplo antes de executar.";
+          } catch {
+            const range = document.createRange();
+            range.selectNodeContents(botao.parentElement.querySelector("code"));
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            statusCopia.textContent = "Texto selecionado. Pressione Ctrl+C para copiar.";
+          }
+        });
+      }
+      document.querySelector("#imprimir").addEventListener("click", function () {
+        window.print();
+      });
+    </script>
+  </body>
+</html>
